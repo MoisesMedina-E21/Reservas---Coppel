@@ -1,0 +1,796 @@
+@import "tailwindcss";
+
+@theme {
+  /* Paleta viva para la simulacion: azul, noche, sol, coral y menta. */
+  --color-marca-azul: #2457f5;
+  --color-marca-noche: #14213d;
+  --color-marca-sol: #ffd43b;
+  --color-marca-coral: #ff6b4a;
+  --color-marca-menta: #18b7a9;
+  --color-marca-papel: #fff7ed;
+  --font-sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --shadow-panel: 0 18px 46px rgba(20, 33, 61, 0.13);
+  --shadow-vivo: 0 16px 32px rgba(36, 87, 245, 0.22);
+}
+
+@layer base {
+  :root {
+    color-scheme: light;
+  }
+
+  * {
+    @apply box-border;
+  }
+
+  html {
+    @apply min-w-80 bg-marca-papel;
+  }
+
+  body {
+    @apply m-0 min-h-screen min-w-80 bg-marca-papel font-sans text-marca-noche antialiased;
+    background:
+      linear-gradient(135deg, rgba(255, 212, 59, 0.36), transparent 34%),
+      linear-gradient(180deg, rgba(24, 183, 169, 0.18), transparent 460px),
+      linear-gradient(90deg, rgba(255, 107, 74, 0.12), transparent 55%),
+      #fff7ed;
+  }
+
+  a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  button,
+  input,
+  select,
+  textarea {
+    font: inherit;
+  }
+
+  button {
+    @apply cursor-pointer;
+  }
+
+  button:disabled {
+    @apply cursor-not-allowed;
+  }
+
+  textarea {
+    @apply min-h-24 w-full resize-y rounded-lg border border-orange-200 bg-white/95 p-3 text-marca-noche outline-none;
+  }
+
+  textarea:focus {
+    @apply border-marca-azul shadow-[0_0_0_3px_rgba(36,87,245,0.15)];
+  }
+
+  dt {
+    @apply text-xs font-extrabold uppercase text-slate-500;
+  }
+
+  dd {
+    @apply mt-1.5 mb-0 font-extrabold;
+  }
+
+  #root {
+    @apply min-h-screen;
+  }
+}
+
+@layer components {
+  .contenedor-publico,
+  .pagina-login {
+    @apply min-h-screen;
+  }
+
+  .encabezado-publico {
+    @apply sticky top-0 z-20 flex min-h-[72px] items-center justify-between gap-4 border-b border-white/70 bg-white/80 px-4 py-3 shadow-sm backdrop-blur-xl;
+  }
+
+  .marca-publica,
+  .bloque-marca {
+    @apply inline-flex items-center gap-2.5 font-extrabold text-marca-azul;
+  }
+
+  .logo-marca {
+    @apply size-[38px] shrink-0 rounded-lg border border-white/70 object-cover shadow-md;
+  }
+
+  .bloque-marca .logo-marca {
+    @apply border-white/20;
+  }
+
+  .bloque-marca div:last-child {
+    @apply grid;
+  }
+
+  .bloque-marca span {
+    @apply text-sm font-bold text-blue-100;
+  }
+
+  .navegacion-publica {
+    @apply flex items-center gap-2 overflow-x-auto;
+  }
+
+  .navegacion-publica a,
+  .enlace-lateral {
+    @apply inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-lg px-3 py-2 font-bold transition;
+  }
+
+  .navegacion-publica a {
+    @apply text-slate-600;
+  }
+
+  .navegacion-publica a.active,
+  .navegacion-publica a:hover {
+    @apply bg-marca-azul text-white shadow-vivo;
+  }
+
+  .contenido-publico {
+    @apply mx-auto py-7;
+    width: min(1180px, calc(100% - 32px));
+    min-height: calc(100vh - 72px);
+  }
+
+  .rejilla-inicio {
+    @apply grid items-stretch gap-5;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .panel,
+  .panel-portada,
+  .tarjeta-reserva,
+  .tarjeta-token,
+  .tarjeta-resultado,
+  .tarjeta-login {
+    @apply rounded-lg border border-white/80 bg-white/90 shadow-panel backdrop-blur;
+  }
+
+  .panel-portada {
+    @apply relative flex min-h-[520px] flex-col justify-between overflow-hidden border-t-[6px] border-t-marca-sol p-7;
+  }
+
+  .panel-portada::before {
+    @apply pointer-events-none absolute inset-x-0 top-0 h-28;
+    content: "";
+    background: linear-gradient(90deg, rgba(36, 87, 245, 0.15), rgba(255, 107, 74, 0.18), rgba(24, 183, 169, 0.15));
+  }
+
+  .encabezado-seccion {
+    @apply relative grid gap-2.5;
+  }
+
+  .encabezado-seccion h1,
+  .encabezado-seccion h2,
+  .encabezado-panel h2,
+  .barra-superior h1 {
+    @apply m-0 text-marca-noche tracking-normal;
+  }
+
+  .encabezado-seccion h1 {
+    @apply max-w-[680px] leading-none;
+    font-size: clamp(36px, 7vw, 72px);
+  }
+
+  .encabezado-seccion p:not(.sobretitulo) {
+    @apply m-0 max-w-[680px] text-lg leading-relaxed text-slate-600;
+  }
+
+  .sobretitulo {
+    @apply m-0 text-xs font-black uppercase tracking-normal text-marca-coral;
+  }
+
+  .acciones-portada,
+  .acciones-centradas,
+  .fila-demo,
+  .acciones-tabla,
+  .acciones-barra-superior {
+    @apply flex flex-wrap items-center gap-2.5;
+  }
+
+  .fila-metricas,
+  .rejilla-metricas {
+    @apply grid gap-3.5;
+  }
+
+  .fila-metricas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rejilla-metricas {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .rejilla-metricas.compacta {
+    grid-template-columns: repeat(2, minmax(220px, 1fr));
+  }
+
+  .tarjeta-metrica,
+  .tarjeta-estadistica {
+    @apply grid min-h-32 gap-2.5 rounded-lg border border-orange-100 bg-white p-4 text-left text-marca-noche shadow-sm transition;
+  }
+
+  .tarjeta-metrica {
+    @apply border-l-4 border-l-marca-menta;
+  }
+
+  .tarjeta-estadistica {
+    @apply border-t-4 border-t-marca-azul;
+  }
+
+  .tarjeta-estadistica:not(.estatica):hover {
+    @apply -translate-y-0.5 border-t-marca-coral shadow-vivo;
+  }
+
+  .tarjeta-metrica span,
+  .tarjeta-estadistica span {
+    @apply font-bold text-slate-500;
+  }
+
+  .tarjeta-metrica strong,
+  .tarjeta-estadistica strong {
+    @apply text-[34px] leading-none text-marca-azul;
+  }
+
+  .boton {
+    @apply inline-flex min-h-[42px] items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-2.5 font-extrabold leading-none transition duration-150;
+  }
+
+  .boton:hover:not(:disabled) {
+    @apply -translate-y-px;
+  }
+
+  .boton-primario {
+    @apply border-marca-sol bg-marca-sol text-marca-noche shadow-[0_10px_22px_rgba(255,212,59,0.35)] hover:bg-yellow-300;
+  }
+
+  .boton-secundario {
+    @apply border-marca-azul bg-marca-azul text-white shadow-vivo hover:bg-blue-700;
+  }
+
+  .boton-fantasma {
+    @apply border-marca-azul/20 bg-white/70 text-marca-azul hover:bg-blue-50;
+  }
+
+  .boton-exito {
+    @apply bg-marca-menta text-white hover:bg-teal-600;
+  }
+
+  .boton-peligro {
+    @apply bg-marca-coral text-white hover:bg-orange-600;
+  }
+
+  .boton-advertencia {
+    @apply bg-marca-sol text-marca-noche hover:bg-yellow-300;
+  }
+
+  .boton-chico {
+    @apply min-h-[34px] px-2.5 py-1.5 text-[13px];
+  }
+
+  .boton-mediano {
+    @apply min-h-[42px];
+  }
+
+  .boton-completo {
+    @apply w-full;
+  }
+
+  .boton:disabled,
+  .bloque-hora:disabled {
+    @apply opacity-50;
+  }
+
+  .girar {
+    animation: girar 0.8s linear infinite;
+  }
+
+  .pagina-estrecha,
+  .pagina-reserva {
+    @apply mx-auto grid w-full gap-4.5;
+    max-width: 920px;
+  }
+
+  .pagina-reserva {
+    max-width: 1040px;
+  }
+
+  .tarjeta-token,
+  .tarjeta-reserva,
+  .tarjeta-resultado {
+    @apply grid gap-4.5 p-4.5;
+  }
+
+  .encabezado-resultado,
+  .encabezado-panel,
+  .titulo-horario {
+    @apply flex items-center justify-between gap-3.5;
+  }
+
+  .rejilla-detalle {
+    @apply m-0 grid gap-3;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+
+  .rejilla-detalle div {
+    @apply rounded-lg border border-orange-100 bg-orange-50/60 p-3.5;
+  }
+
+  .rejilla-formulario {
+    @apply grid gap-4;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .formulario-vertical {
+    @apply grid gap-3.5;
+  }
+
+  .campo {
+    @apply grid min-w-0 gap-2;
+  }
+
+  .campo-completo {
+    grid-column: 1 / -1;
+  }
+
+  .etiqueta-campo {
+    @apply text-[13px] font-extrabold text-marca-noche;
+  }
+
+  .control-campo {
+    @apply flex min-h-11 w-full items-center gap-2 rounded-lg border border-orange-200 bg-white/95 text-marca-noche shadow-sm;
+  }
+
+  .control-campo input,
+  .control-campo select {
+    @apply min-h-[42px] w-full min-w-0 border-0 bg-transparent px-3 text-marca-noche outline-none;
+  }
+
+  .icono-campo {
+    @apply inline-flex shrink-0 pl-3 text-marca-azul;
+  }
+
+  .control-campo:focus-within {
+    @apply border-marca-azul shadow-[0_0_0_3px_rgba(36,87,245,0.15)];
+  }
+
+  .tiene-error {
+    @apply border-marca-coral;
+  }
+
+  .error-campo,
+  .ayuda-campo {
+    @apply text-xs text-slate-500;
+  }
+
+  .error-campo {
+    @apply text-marca-coral;
+  }
+
+  .panel-horario {
+    @apply grid gap-3.5 rounded-lg border border-teal-100 bg-teal-50/70 p-4.5;
+  }
+
+  .titulo-horario span {
+    @apply text-[13px] text-slate-500;
+  }
+
+  .columnas-horario {
+    @apply grid gap-4;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .rejilla-horas {
+    @apply grid gap-2;
+    grid-template-columns: repeat(8, minmax(62px, 1fr));
+  }
+
+  .rejilla-horas.solo-disponibles {
+    @apply mt-2 items-start;
+    grid-template-columns: repeat(auto-fill, minmax(72px, 1fr));
+  }
+
+  .bloque-hora {
+    @apply min-h-[38px] rounded-lg border border-teal-200 bg-white font-extrabold text-marca-azul transition-colors;
+  }
+
+  .bloque-hora.esta-seleccionado {
+    @apply border-marca-sol bg-marca-sol text-marca-noche shadow-sm;
+  }
+
+  .horario-vacio {
+    @apply col-span-full m-0 rounded-lg border border-dashed border-teal-200 bg-white/80 p-3 text-[13px] font-bold text-slate-500;
+  }
+
+  .token-exitoso {
+    @apply flex flex-wrap items-center gap-2.5 rounded-lg border border-teal-200 bg-teal-50 p-3.5 text-teal-700;
+  }
+
+  .token-exitoso strong {
+    @apply text-xl text-teal-900;
+  }
+
+  .token-exitoso small {
+    @apply text-slate-500;
+  }
+
+  .alerta {
+    @apply rounded-lg border px-3.5 py-3 font-bold;
+  }
+
+  .alerta-peligro {
+    @apply border-orange-200 bg-orange-50 text-orange-800;
+  }
+
+  .alerta-advertencia {
+    @apply border-yellow-200 bg-yellow-50 text-marca-noche;
+  }
+
+  .pagina-login {
+    @apply grid place-items-center p-6;
+  }
+
+  .tarjeta-login {
+    @apply grid w-full gap-5.5 border-t-4 border-t-marca-coral p-7;
+    max-width: 430px;
+  }
+
+  .marca-login {
+    @apply justify-self-start;
+  }
+
+  .fila-demo {
+    @apply border-t border-orange-100 pt-3;
+  }
+
+  .contenedor-app {
+    @apply grid min-h-screen;
+    grid-template-columns: 260px minmax(0, 1fr);
+  }
+
+  .barra-lateral {
+    @apply sticky top-0 grid h-screen gap-6.5 p-5.5 text-white shadow-2xl;
+    grid-template-rows: auto 1fr;
+    background:
+      linear-gradient(180deg, rgba(255, 212, 59, 0.18), transparent 24%),
+      linear-gradient(160deg, #14213d, #1e3a8a 58%, #0f766e);
+  }
+
+  .bloque-marca {
+    @apply text-white;
+  }
+
+  .navegacion-lateral {
+    @apply grid content-start gap-2;
+  }
+
+  .enlace-lateral {
+    @apply border border-white/0 text-blue-100;
+  }
+
+  .enlace-lateral:hover,
+  .enlace-lateral.esta-activo {
+    @apply bg-white/12 text-white;
+  }
+
+  .enlace-lateral.esta-activo {
+    @apply border-marca-sol/70 shadow-[inset_4px_0_0_#ffd43b];
+  }
+
+  .contenido-app {
+    @apply grid min-w-0;
+    grid-template-rows: auto 1fr;
+  }
+
+  .barra-superior {
+    @apply sticky top-0 z-[15] flex min-h-[78px] items-center justify-between gap-4 border-b border-white/70 bg-marca-papel/85 px-4 py-4 shadow-sm backdrop-blur-xl;
+  }
+
+  .barra-superior h1 {
+    @apply text-2xl;
+  }
+
+  .etiqueta-usuario,
+  .icono-herramientas {
+    @apply inline-flex min-h-[42px] items-center gap-2 rounded-lg border border-orange-100 bg-white/90 px-3 py-2.5 font-extrabold text-slate-600 shadow-sm;
+  }
+
+  .area-trabajo {
+    @apply min-w-0 p-4.5;
+  }
+
+  .pila-panel,
+  .rejilla-contenido {
+    @apply grid gap-4.5;
+  }
+
+  .dos-columnas {
+    grid-template-columns: minmax(0, 1.25fr) minmax(320px, 0.75fr);
+  }
+
+  .panel {
+    @apply min-w-0 p-4.5;
+  }
+
+  .panel-pagina {
+    @apply grid gap-4.5;
+  }
+
+  .encabezado-panel {
+    @apply mb-0.5;
+  }
+
+  .encabezado-panel h2 {
+    @apply text-[22px];
+  }
+
+  .barra-herramientas {
+    @apply grid items-end gap-3;
+    grid-template-columns: minmax(220px, 1fr) minmax(180px, 260px) auto;
+  }
+
+  .contenedor-tabla {
+    @apply w-full overflow-x-auto rounded-lg border border-orange-100 bg-white/80;
+  }
+
+  .tabla-datos {
+    @apply w-full min-w-[760px] border-collapse bg-white/95;
+  }
+
+  .tabla-datos th,
+  .tabla-datos td {
+    @apply border-b border-orange-100 p-3.5 text-left align-middle;
+  }
+
+  .tabla-datos th {
+    @apply bg-marca-noche text-xs font-black uppercase text-white;
+  }
+
+  .tabla-datos tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .tabla-datos tbody tr:hover {
+    @apply bg-yellow-50/60;
+  }
+
+  .texto-derecha {
+    text-align: right !important;
+  }
+
+  .celda-vacia {
+    @apply text-center text-slate-500;
+  }
+
+  .insignia {
+    @apply inline-flex min-h-6 items-center rounded-full px-2.5 py-1 text-xs font-black;
+  }
+
+  .insignia-exito {
+    @apply bg-teal-50 text-teal-800 ring-1 ring-teal-200;
+  }
+
+  .insignia-peligro {
+    @apply bg-orange-50 text-orange-800 ring-1 ring-orange-200;
+  }
+
+  .insignia-advertencia {
+    @apply bg-yellow-100 text-yellow-900 ring-1 ring-yellow-200;
+  }
+
+  .insignia-neutra {
+    @apply bg-slate-100 text-slate-600 ring-1 ring-slate-200;
+  }
+
+  .texto-secundario {
+    @apply text-slate-500;
+  }
+
+  .pista-barra {
+    @apply h-2.5 w-full overflow-hidden rounded-full bg-orange-100;
+  }
+
+  .pista-barra span {
+    @apply block h-full bg-marca-azul;
+  }
+
+  .segmentado {
+    @apply inline-flex rounded-lg border border-orange-100 bg-orange-50 p-1;
+  }
+
+  .segmentado button {
+    @apply min-h-[34px] rounded-md border-0 bg-transparent px-3 py-1.5 font-extrabold text-slate-500;
+  }
+
+  .segmentado button.esta-activo {
+    @apply bg-marca-azul text-white shadow-sm;
+  }
+
+  .caja-cargador {
+    @apply inline-flex min-h-32 w-full items-center justify-center gap-2.5 font-extrabold text-marca-azul;
+  }
+
+  .fondo-modal {
+    @apply fixed inset-0 z-50 grid place-items-center bg-marca-noche/60 p-5 backdrop-blur-sm;
+  }
+
+  .panel-modal {
+    @apply w-full overflow-auto rounded-lg border border-white/80 bg-white shadow-2xl;
+    max-height: min(760px, calc(100vh - 40px));
+    max-width: 560px;
+  }
+
+  .encabezado-modal,
+  .pie-modal,
+  .cuerpo-modal {
+    @apply p-4.5;
+  }
+
+  .encabezado-modal {
+    @apply flex items-start justify-between gap-3.5 border-b border-orange-100;
+  }
+
+  .encabezado-modal h2,
+  .encabezado-modal p {
+    @apply m-0;
+  }
+
+  .encabezado-modal p {
+    @apply mt-1 text-slate-500;
+  }
+
+  .pie-modal {
+    @apply border-t border-orange-100;
+  }
+
+  .boton-icono {
+    @apply grid size-[34px] place-items-center rounded-lg border border-orange-100 bg-white text-slate-500 hover:text-marca-coral;
+  }
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (min-width: 640px) {
+  .encabezado-publico {
+    @apply px-8;
+  }
+
+  .contenido-publico {
+    @apply py-10;
+  }
+
+  .panel-portada {
+    @apply p-10;
+  }
+
+  .tarjeta-token,
+  .tarjeta-reserva,
+  .tarjeta-resultado {
+    @apply p-6;
+  }
+
+  .area-trabajo {
+    @apply p-6;
+  }
+
+  .barra-superior {
+    @apply px-6;
+  }
+}
+
+@media (min-width: 1024px) {
+  .encabezado-publico {
+    @apply px-12;
+  }
+
+  .contenido-publico {
+    @apply py-14;
+  }
+
+  .panel-portada {
+    @apply p-14;
+  }
+
+  .tarjeta-token,
+  .tarjeta-reserva,
+  .tarjeta-resultado {
+    @apply p-7;
+  }
+
+  .area-trabajo {
+    @apply p-8;
+  }
+
+  .barra-superior {
+    @apply px-8;
+  }
+}
+
+@media (max-width: 1040px) {
+  .dos-columnas {
+    grid-template-columns: 1fr;
+  }
+
+  .panel-portada {
+    @apply min-h-0;
+  }
+
+  .rejilla-metricas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 820px) {
+  .contenedor-app {
+    grid-template-columns: 1fr;
+  }
+
+  .barra-lateral {
+    @apply static h-auto grid-cols-[auto_1fr] items-center p-3.5;
+  }
+
+  .navegacion-lateral {
+    @apply flex overflow-x-auto;
+  }
+
+  .barra-superior,
+  .encabezado-publico {
+    @apply flex-col items-start;
+  }
+
+  .barra-herramientas,
+  .rejilla-formulario,
+  .rejilla-detalle,
+  .columnas-horario {
+    grid-template-columns: 1fr;
+  }
+
+  .rejilla-horas {
+    grid-template-columns: repeat(4, minmax(62px, 1fr));
+  }
+}
+
+@media (max-width: 560px) {
+  .contenido-publico {
+    @apply pt-5;
+    width: min(100% - 20px, 1180px);
+  }
+
+  .panel-portada,
+  .tarjeta-reserva,
+  .tarjeta-token,
+  .tarjeta-resultado,
+  .tarjeta-login,
+  .panel {
+    @apply p-4;
+  }
+
+  .encabezado-seccion h1 {
+    font-size: 38px;
+  }
+
+  .fila-metricas,
+  .rejilla-metricas,
+  .rejilla-metricas.compacta {
+    grid-template-columns: 1fr;
+  }
+
+  .acciones-barra-superior,
+  .acciones-portada,
+  .fila-demo,
+  .acciones-tabla {
+    @apply flex-col items-stretch;
+  }
+
+  .boton,
+  .acciones-barra-superior .etiqueta-usuario {
+    @apply w-full;
+  }
+
+  .rejilla-horas {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

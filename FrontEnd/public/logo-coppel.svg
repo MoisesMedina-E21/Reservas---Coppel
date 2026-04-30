@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 225 225" role="img" aria-labelledby="logoTitle logoDesc">
+  <title id="logoTitle">Coppel Reservas</title>
+  <desc id="logoDesc">Logo azul con tres circulos amarillos basado en la imagen del proyecto.</desc>
+  <rect width="225" height="225" fill="#0046AD"/>
+  <circle cx="75" cy="113" r="29" fill="#FFD42A"/>
+  <circle cx="124" cy="113" r="17" fill="#FFD42A"/>
+  <circle cx="162" cy="113" r="16" fill="#FFD42A"/>
+</svg>
